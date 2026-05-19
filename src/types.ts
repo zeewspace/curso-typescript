@@ -20,3 +20,6 @@ export interface MovieInput {
     rating?: string;
     status: MovieStatus;
 }
+
+type ID = string | number;
+type Callback = (m: Movie) => void;
