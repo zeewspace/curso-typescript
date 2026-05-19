@@ -1,10 +1,13 @@
+export type MovieStatus = 'watched' | 'pending' | 'watching';
+export type MovieGenre = 'action' | 'drama' | 'comedy' | 'horror' | 'scifi'
+
 export interface Movie {
     readonly id: string;
     title: string;
     year: number;
-    genre: string;
+    genre: MovieGenre;
     rating: number | null;
-    status: string;
+    status: MovieStatus;
     poster: string;
     notes?: string;
     readonly addedAt: string;
@@ -13,7 +16,7 @@ export interface Movie {
 export interface MovieInput {
     title: string;
     year: number;
-    genre: string;
+    genre: MovieGenre;
     rating?: string;
-    status: string;
+    status: MovieStatus;
 }
