@@ -1,0 +1,23 @@
+export function generateId() {
+  return 'm' + Math.random().toString(36).slice(2, 9);
+}
+
+export function formatRating(rating) {
+  if (rating === null || rating === undefined) return '—';
+  return rating.toFixed(1);
+}
+
+export function todayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export function posterForGenre(genre) {
+  const map = {
+    action: '💥',
+    drama: '🎭',
+    comedy: '🎉',
+    horror: '👻',
+    scifi: '🛸',
+  };
+  return map[genre] || '🎬';
+}

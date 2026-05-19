@@ -1,0 +1,13 @@
+export function computeStats(movies) {
+  const total = movies.length;
+  const watched = movies.filter((m) => m.status === 'watched').length;
+  const pending = movies.filter((m) => m.status === 'pending').length;
+
+  const rated = movies.filter((m) => typeof m.rating === 'number');
+  const avg =
+    rated.length === 0
+      ? null
+      : rated.reduce((sum, m) => sum + m.rating, 0) / rated.length;
+
+  return { total, watched, pending, avg };
+}
