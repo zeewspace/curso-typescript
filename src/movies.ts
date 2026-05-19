@@ -35,3 +35,7 @@ export function filterMovies(movies: any, filter: string) {
   if (filter === 'all') return movies;
   return movies.filter((m: any) => m.status === filter);
 }
+
+export function searchMovies(movies: any, term: string, limit: number = 10): any {
+  return movies.filter((m: any) => m.title.toLowerCase().includes(term.toLowerCase())).slice(0, limit);
+}
