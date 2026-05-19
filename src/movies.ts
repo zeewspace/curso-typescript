@@ -40,3 +40,18 @@ export function filterMovies(movies: Movie[], filter: string) {
 export function searchMovies(movies: Movie[], term: string, limit: number = 10): Movie[] {
   return movies.filter((m: Movie) => m.title.toLowerCase().includes(term.toLowerCase())).slice(0, limit);
 }
+
+// function rename(m: Movie, newTitle: string) {
+//   m.id = '999'
+// }
+
+// rename({
+//   id: '123',
+//   title: 'Example Movie',
+//   year: 2020,
+//   genre: 'Action',
+//   rating: 8,
+//   status: 'pending',
+//   poster: 'action.jpg',
+//   addedAt: '2024-06-01T00:00:00Z',
+// }, 'New Title');
