@@ -1,5 +1,5 @@
 import { generateId, todayISO, posterForGenre } from './utils.js';
-import type { Movie, MovieFilter, MovieInput } from './types.js';
+import type { Movie, MovieFilter, MovieInput, MovieStatus } from './types.js';
 
 export function createMovie(input: MovieInput) {
   return {
@@ -24,8 +24,8 @@ export function removeMovie(movies: Movie[], id: string) {
 }
 
 export function toggleStatus(movies: Movie[], id: string) {
-  const order = ['pending', 'watching', 'watched'];
-  return movies.map((m: Movie) => {
+  const order: Array<MovieStatus> = ['pending', 'watching', 'watched'];
+  return movies.map((m) => {
     if (m.id !== id) return m;
     const next = order[(order.indexOf(m.status) + 1) % order.length];
     return { ...m, status: next };
