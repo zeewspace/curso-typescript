@@ -12,7 +12,7 @@ export function todayISO() {
 }
 
 export function posterForGenre(genre: string) {
-  const map = {
+  const map: Record<string, string> = {
     action: '💥',
     drama: '🎭',
     comedy: '🎉',
