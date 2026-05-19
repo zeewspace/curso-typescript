@@ -1,4 +1,5 @@
 import { generateId, todayISO, posterForGenre } from './utils.js';
+import type { Movie } from './types.js';
 
 export function createMovie(input: any) {
   return {
@@ -14,28 +15,28 @@ export function createMovie(input: any) {
   };
 }
 
-export function addMovie(movies: any, movie: any) {
+export function addMovie(movies: Movie[], movie: Movie) {
   return [movie, ...movies];
 }
 
-export function removeMovie(movies: any, id: any) {
-  return movies.filter((m: any) => m.id !== id);
+export function removeMovie(movies: Movie[], id: string) {
+  return movies.filter((m: Movie) => m.id !== id);
 }
 
-export function toggleStatus(movies: any, id: any) {
+export function toggleStatus(movies: Movie[], id: string) {
   const order = ['pending', 'watching', 'watched'];
-  return movies.map((m: any) => {
+  return movies.map((m: Movie) => {
     if (m.id !== id) return m;
     const next = order[(order.indexOf(m.status) + 1) % order.length];
     return { ...m, status: next };
   });
 }
 
-export function filterMovies(movies: any, filter: string) {
+export function filterMovies(movies: Movie[], filter: string) {
   if (filter === 'all') return movies;
-  return movies.filter((m: any) => m.status === filter);
+  return movies.filter((m: Movie) => m.status === filter);
 }
 
-export function searchMovies(movies: any, term: string, limit: number = 10): any {
-  return movies.filter((m: any) => m.title.toLowerCase().includes(term.toLowerCase())).slice(0, limit);
+export function searchMovies(movies: Movie[], term: string, limit: number = 10): Movie[] {
+  return movies.filter((m: Movie) => m.title.toLowerCase().includes(term.toLowerCase())).slice(0, limit);
 }
