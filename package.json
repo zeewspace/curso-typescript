@@ -1,0 +1,25 @@
+{
+  "name": "curso-typescript",
+  "version": "1.0.0",
+  "description": "Watchlist personal de películas y series. Proyecto base del curso **gratuito** de TypeScript de **Zeew Space**.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zeewspace/curso-typescript.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/zeewspace/curso-typescript/issues"
+  },
+  "homepage": "https://github.com/zeewspace/curso-typescript#readme",
+  "devDependencies": {
+    "@types/node": "^25.9.0",
+    "typescript": "^6.0.3"
+  }
+}
