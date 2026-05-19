@@ -9,3 +9,11 @@ export interface Movie {
     notes?: string;
     readonly addedAt: string;
 }
+
+export interface MovieInput {
+    title: string;
+    year: number;
+    genre: string;
+    rating?: string;
+    status: string;
+}

@@ -1,7 +1,7 @@
 import { generateId, todayISO, posterForGenre } from './utils.js';
-import type { Movie } from './types.js';
+import type { Movie, MovieInput } from './types.js';
 
-export function createMovie(input: any) {
+export function createMovie(input: MovieInput) {
   return {
     id: generateId(),
     title: input.title.trim(),
