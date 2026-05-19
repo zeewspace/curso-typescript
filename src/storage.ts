@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'cinetrack:movies';
 
-export function loadFromStorage() {
+export function loadFromStorage(): unknown {
   const raw = localStorage.getItem(STORAGE_KEY);
   if (!raw) return null;
   try {
@@ -10,10 +10,10 @@ export function loadFromStorage() {
   }
 }
 
-export function saveToStorage(movies) {
+export function saveToStorage(movies: unknown): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
 }
 
-export function clearStorage() {
+export function clearStorage(): void {
   localStorage.removeItem(STORAGE_KEY);
 }
