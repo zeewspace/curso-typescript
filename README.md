@@ -1,6 +1,8 @@
 # 🎬 CineTrack
 
-Watchlist personal de películas y series. Proyecto base del curso **"De JavaScript a TypeScript"**.
+Watchlist personal de películas y series. Proyecto base del curso **gratuito** de TypeScript de **Zeew Space**.
+
+👉 **Curso completo:** [zeew.space/cursos/typescript](https://zeew.space/cursos/typescript)
 
 ## ¿Qué hace?
 
@@ -38,3 +40,9 @@ curso-typescript/
 ## El curso
 
 Durante el curso vamos a ir convirtiendo este proyecto a TypeScript, archivo por archivo, clase por clase. Al final vas a tener el mismo proyecto pero **tipado, seguro y autocompletado**.
+
+Curso 100% gratuito en 👉 [zeew.space/cursos/typescript](https://zeew.space/cursos/typescript)
+
+---
+
+Hecho con 🍿 por [Zeew Space](https://zeew.space).
