@@ -1,6 +1,6 @@
 import { generateId, todayISO, posterForGenre } from './utils.js';
 
-export function createMovie(input) {
+export function createMovie(input: any) {
   return {
     id: generateId(),
     title: input.title.trim(),
@@ -14,24 +14,24 @@ export function createMovie(input) {
   };
 }
 
-export function addMovie(movies, movie) {
+export function addMovie(movies: any, movie: any) {
   return [movie, ...movies];
 }
 
-export function removeMovie(movies, id) {
-  return movies.filter((m) => m.id !== id);
+export function removeMovie(movies: any, id: any) {
+  return movies.filter((m: any) => m.id !== id);
 }
 
-export function toggleStatus(movies, id) {
+export function toggleStatus(movies: any, id: any) {
   const order = ['pending', 'watching', 'watched'];
-  return movies.map((m) => {
+  return movies.map((m: any) => {
     if (m.id !== id) return m;
     const next = order[(order.indexOf(m.status) + 1) % order.length];
     return { ...m, status: next };
   });
 }
 
-export function filterMovies(movies, filter) {
+export function filterMovies(movies: any, filter: string) {
   if (filter === 'all') return movies;
-  return movies.filter((m) => m.status === filter);
+  return movies.filter((m: any) => m.status === filter);
 }
