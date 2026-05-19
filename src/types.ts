@@ -23,3 +23,5 @@ export interface MovieInput {
 
 type ID = string | number;
 type Callback = (m: Movie) => void;
+
+export type MovieFilter = MovieStatus | 'all';

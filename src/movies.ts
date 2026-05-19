@@ -1,5 +1,5 @@
 import { generateId, todayISO, posterForGenre } from './utils.js';
-import type { Movie, MovieInput } from './types.js';
+import type { Movie, MovieFilter, MovieInput } from './types.js';
 
 export function createMovie(input: MovieInput) {
   return {
@@ -32,7 +32,7 @@ export function toggleStatus(movies: Movie[], id: string) {
   });
 }
 
-export function filterMovies(movies: Movie[], filter: string) {
+export function filterMovies(movies: Movie[], filter: MovieFilter) {
   if (filter === 'all') return movies;
   return movies.filter((m: Movie) => m.status === filter);
 }
