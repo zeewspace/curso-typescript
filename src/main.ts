@@ -34,15 +34,15 @@ function persistAndRender() {
   renderMovies(grid, filterMovies(movies, currentFilter), handlers);
 }
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', (event: SubmitEvent) => {
   event.preventDefault();
 
   const input = {
-    title: document.getElementById('input-title').value,
-    year: document.getElementById('input-year').value,
-    genre: document.getElementById('input-genre').value,
-    rating: document.getElementById('input-rating').value,
-    status: document.getElementById('input-status').value,
+    title: ( document.getElementById('input-title') as HTMLInputElement).value,
+    year: (document.getElementById('input-year') as HTMLInputElement).value,
+    genre: (document.getElementById('input-genre') as HTMLSelectElement).value,
+    rating: (document.getElementById('input-rating') as HTMLInputElement).value,
+    status: (document.getElementById('input-status') as HTMLSelectElement).value,
   };
 
   if (!input.title || !input.year || !input.genre) return;
