@@ -25,3 +25,8 @@ type ID = string | number;
 type Callback = (m: Movie) => void;
 
 export type MovieFilter = MovieStatus | 'all';
+
+export interface MovieHandler {
+    onToggle: (id: string) => void;
+    onRemove: (id: string) => void;
+}

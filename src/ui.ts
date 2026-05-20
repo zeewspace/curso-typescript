@@ -1,7 +1,8 @@
 import { genreLabels, statusLabels } from './data.js';
+import type { Movie, MovieHandler } from './types.js';
 import { formatRating } from './utils.js';
 
-export function renderMovies(container, movies, handlers) {
+export function renderMovies(container: HTMLElement, movies: Movie[], handlers: MovieHandler) {
   container.innerHTML = '';
 
   if (movies.length === 0) {
@@ -18,7 +19,7 @@ export function renderMovies(container, movies, handlers) {
   }
 }
 
-function buildMovieCard(movie, handlers) {
+function buildMovieCard(movie: Movie, handlers: MovieHandler) {
   const card = document.createElement('article');
   card.className = 'movie-card';
 
@@ -33,7 +34,7 @@ function buildMovieCard(movie, handlers) {
       </div>
       <div class="movie-meta">
         <span class="badge badge-${movie.status}">${statusLabels[movie.status]}</span>
-        <span class="movie-rating">★ ${formatRating(movie.rating)}</span>
+        <span class="movie-rating">★ ${formatRating(movie.rating!)}</span>
       </div>
       <div class="movie-actions">
         <button class="btn-icon" data-action="toggle">Cambiar estado</button>
@@ -42,25 +43,25 @@ function buildMovieCard(movie, handlers) {
     </div>
   `;
 
-  card.querySelector('[data-action="toggle"]').addEventListener('click', () => {
+  (card.querySelector('[data-action="toggle"]') as HTMLElement).addEventListener('click', () => {
     handlers.onToggle(movie.id);
   });
-  card.querySelector('[data-action="remove"]').addEventListener('click', () => {
+  (card.querySelector('[data-action="remove"]') as HTMLElement).addEventListener('click', () => {
     handlers.onRemove(movie.id);
   });
 
   return card;
 }
 
-export function renderStats(stats) {
-  document.getElementById('stat-total').textContent = String(stats.total);
-  document.getElementById('stat-watched').textContent = String(stats.watched);
-  document.getElementById('stat-pending').textContent = String(stats.pending);
-  document.getElementById('stat-avg').textContent =
+export function renderStats(stats: any) {
+  (document.getElementById('stat-total') as HTMLElement).textContent = String(stats.total);
+  (document.getElementById('stat-watched') as HTMLElement).textContent = String(stats.watched);
+  (document.getElementById('stat-pending') as HTMLElement).textContent = String(stats.pending);
+  (document.getElementById('stat-avg') as HTMLElement).textContent =
     stats.avg === null ? '—' : stats.avg.toFixed(1);
 }
 
-function escapeHtml(str) {
+function escapeHtml(str: string) {
   return str
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
