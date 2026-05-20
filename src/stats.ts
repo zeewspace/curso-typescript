@@ -1,9 +1,11 @@
-export function computeStats(movies) {
+import type { Movie } from "./types.js";
+
+export function computeStats(movies: Movie[]) {
   const total = movies.length;
   const watched = movies.filter((m) => m.status === 'watched').length;
   const pending = movies.filter((m) => m.status === 'pending').length;
 
-  const rated = movies.filter((m) => typeof m.rating === 'number');
+  const rated = movies.filter((m): m is Movie & { rating: number } => typeof m.rating === 'number');
   const avg =
     rated.length === 0
       ? null
