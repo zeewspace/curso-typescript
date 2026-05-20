@@ -27,7 +27,7 @@ export function toggleStatus(movies: Movie[], id: string) {
   const order: Array<MovieStatus> = ['pending', 'watching', 'watched'];
   return movies.map((m) => {
     if (m.id !== id) return m;
-    const next = order[(order.indexOf(m.status) + 1) % order.length];
+    const next = order[(order.indexOf(m.status) + 1) % order.length] as MovieStatus;
     return { ...m, status: next };
   });
 }
