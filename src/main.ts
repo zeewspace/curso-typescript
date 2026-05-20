@@ -13,8 +13,8 @@ import { renderMovies, renderStats } from './ui.js';
 let movies = loadFromStorage() ?? seedMovies;
 let currentFilter = 'all';
 
-const grid = document.getElementById('movie-grid');
-const form = document.getElementById('form-add');
+const grid = document.getElementById('movie-grid') as HTMLElement;
+const form = document.getElementById('form-add') as HTMLFormElement;
 const filterButtons = document.querySelectorAll('.filter-btn');
 
 const handlers = {
