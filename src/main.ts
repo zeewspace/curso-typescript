@@ -9,8 +9,9 @@ import {
 } from './movies.js';
 import { computeStats } from './stats.js';
 import { renderMovies, renderStats } from './ui.js';
+import type { Movie } from './types.js';
 
-let movies = loadFromStorage() ?? seedMovies;
+let movies: Movie[] = loadFromStorage<Movie[]>() ?? seedMovies;
 let currentFilter = 'all';
 
 const grid = document.getElementById('movie-grid') as HTMLElement;
